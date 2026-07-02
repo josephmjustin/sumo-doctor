@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sumo-doctor"
+version = "0.1.0"
+description = "CLI tool that diagnoses common SUMO network issues causing simulation jams"
+authors = [
+    { name = "Justin Joseph" },
+]
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "lxml",
+    "click",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+sumo-doctor = "sumo_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
